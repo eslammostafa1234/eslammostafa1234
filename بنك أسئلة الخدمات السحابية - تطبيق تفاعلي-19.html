@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بنك أسئلة الخدمات السحابية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0f2540;
+    --navy-2:#16345c;
+    --gold:#c9a227;
+    --gold-2:#e0c060;
+    --bg:#faf6ec;
+    --card:#ffffff;
+    --text:#1e2a38;
+    --muted:#6b7686;
+    --green:#1e8a4c;
+    --red:#c23b3b;
+    --border:#e7ddc4;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Tajawal',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.brand,.big-num{font-family:'Cairo',sans-serif;}
+  .app{
+    max-width:720px;
+    margin:0 auto;
+    padding:18px 16px 60px;
+  }
+  header.top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:18px;
+  }
+  .brand{
+    font-weight:800;
+    color:var(--navy);
+    font-size:1.15rem;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .brand .dot{
+    width:10px;height:10px;border-radius:50%;
+    background:var(--gold);
+    display:inline-block;
+  }
+  .back-btn{
+    background:none;
+    border:1.5px solid var(--navy);
+    color:var(--navy);
+    padding:7px 14px;
+    border-radius:100px;
+    font-family:'Tajawal',sans-serif;
+    font-weight:700;
+    cursor:pointer;
+    font-size:.85rem;
+  }
+  .back-btn:hover{background:var(--navy);color:#fff;}
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:20px;
+    margin-bottom:16px;
+    box-shadow:0 2px 10px rgba(15,37,64,.05);
+  }
+  .card.tap{cursor:pointer;transition:transform .15s ease, box-shadow .15s ease;}
+  .card.tap:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(15,37,64,.10);}
+
+  /* HOME */
+  .hero{
+    background:linear-gradient(135deg,var(--navy) 0%, var(--navy-2) 100%);
+    border-radius:var(--radius);
+    padding:26px 22px;
+    color:#fff;
+    margin-bottom:20px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    left:-40px;top:-40px;
+    width:150px;height:150px;
+    background:radial-gradient(circle,rgba(201,162,39,.35),transparent 70%);
+    border-radius:50%;
+  }
+  .hero h1{margin:0 0 6px;font-size:1.4rem;}
+  .hero p{margin:0;color:#cfd9e6;font-size:.9rem;line-height:1.7;}
+
+  .stats-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-bottom:20px;
+  }
+  .stat-box{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:14px 8px;
+    text-align:center;
+  }
+  .stat-box .big-num{font-size:1.5rem;font-weight:800;color:var(--navy);}
+  .stat-box .lbl{font-size:.72rem;color:var(--muted);margin-top:3px;}
+
+  .menu-list{display:flex;flex-direction:column;gap:12px;}
+  .menu-item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:16px 18px;
+    cursor:pointer;
+    transition:.15s;
+  }
+  .menu-item:hover{border-color:var(--gold);background:#fffdf6;}
+  .menu-item .mi-left{display:flex;align-items:center;gap:12px;}
+  .menu-item .icon{
+    width:42px;height:42px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.3rem;
+    background:#f1ede0;
+  }
+  .menu-item .mi-title{font-weight:700;color:var(--navy);font-size:1rem;}
+  .menu-item .mi-sub{font-size:.78rem;color:var(--muted);margin-top:2px;}
+  .chev{color:var(--gold);font-size:1.2rem;}
+
+  /* Section title */
+  .sect-title{
+    font-family:'Cairo',sans-serif;
+    font-weight:800;
+    color:var(--navy);
+    font-size:1.15rem;
+    margin:4px 0 14px;
+  }
+
+  /* Setup form */
+  .field-group{margin-bottom:20px;}
+  .field-label{font-weight:700;color:var(--navy);margin-bottom:10px;font-size:.95rem;}
+  .pill-options{display:flex;flex-wrap:wrap;gap:8px;}
+  .pill{
+    border:1.5px solid var(--border);
+    background:#fff;
+    padding:9px 16px;
+    border-radius:100px;
+    cursor:pointer;
+    font-family:'Tajawal',sans-serif;
+    font-weight:600;
+    font-size:.87rem;
+    color:var(--text);
+  }
+  .pill.active{
+    background:var(--navy);
+    border-color:var(--navy);
+    color:#fff;
+  }
+  .pill.gold-active{
+    background:var(--gold);
+    border-color:var(--gold);
+    color:#fff;
+  }
+  .primary-btn{
+    width:100%;
+    background:var(--navy);
+    color:#fff;
+    border:none;
+    padding:15px;
+    border-radius:14px;
+    font-family:'Cairo',sans-serif;
+    font-weight:700;
+    font-size:1rem;
+    cursor:pointer;
+    transition:.15s;
+  }
+  .primary-btn:hover{background:var(--navy-2);}
+  .primary-btn:disabled{background:#b7bfc9;cursor:not-allowed;}
+  .secondary-btn{
+    width:100%;
+    background:#fff;
+    color:var(--navy);
+    border:1.5px solid var(--navy);
+    padding:13px;
+    border-radius:14px;
+    font-family:'Cairo',sans-serif;
+    font-weight:700;
+    font-size:.95rem;
+    cursor:pointer;
+  }
+  .secondary-btn:hover{background:#f1f5fa;}
+
+  /* Exam solve screen */
+  .progress-wrap{
+    background:#eee3c4;
+    border-radius:100px;
+    height:9px;
+    overflow:hidden;
+    margin-bottom:6px;
+  }
+  .progress-bar{
+    height:100%;
+    background:linear-gradient(90deg,var(--gold),var(--gold-2));
+    border-radius:100px;
+    transition:width .3s ease;
+  }
+  .progress-txt{font-size:.8rem;color:var(--muted);margin-bottom:18px;}
+  .q-type-badge{
+    display:inline-block;
+    background:#f1ede0;
+    color:var(--navy);
+    font-size:.72rem;
+    font-weight:700;
+    padding:4px 10px;
+    border-radius:100px;
+    margin-bottom:12px;
+  }
+  .q-text{
+    font-size:1.08rem;
+    font-weight:700;
+    color:var(--navy);
+    line-height:1.9;
+    margin-bottom:20px;
+  }
+  .choice{
+    display:block;
+    width:100%;
+    text-align:right;
+    background:#fff;
+    border:1.5px solid var(--border);
+    border-radius:14px;
+    padding:14px 16px;
+    margin-bottom:10px;
+    cursor:pointer;
+    font-family:'Tajawal',sans-serif;
+    font-size:.95rem;
+    color:var(--text);
+    transition:.15s;
+  }
+  .choice:hover{border-color:var(--gold);}
+  .choice.correct{background:#e9f7ee;border-color:var(--green);color:var(--green);font-weight:700;}
+  .choice.wrong{background:#fceaea;border-color:var(--red);color:var(--red);font-weight:700;}
+  .choice.disabled{cursor:default;}
+  .tf-row{display:flex;gap:12px;margin-bottom:10px;}
+  .tf-btn{
+    flex:1;
+    padding:16px;
+    border-radius:14px;
+    border:1.5px solid var(--border);
+    background:#fff;
+    font-family:'Cairo',sans-serif;
+    font-weight:700;
+    font-size:1rem;
+    cursor:pointer;
+  }
+  .tf-btn:hover{border-color:var(--gold);}
+  .tf-btn.correct{background:#e9f7ee;border-color:var(--green);color:var(--green);}
+  .tf-btn.wrong{background:#fceaea;border-color:var(--red);color:var(--red);}
+  .tf-btn.disabled{cursor:default;}
+  .explain-box{
+    background:#f7f3e6;
+    border-right:4px solid var(--gold);
+    border-radius:10px;
+    padding:12px 14px;
+    margin-top:14px;
+    font-size:.88rem;
+    line-height:1.8;
+    color:#4a4030;
+  }
+  .nav-row{display:flex;gap:10px;margin-top:22px;}
+  .nav-row button{flex:1;}
+
+  /* Result screen */
+  .score-circle{
+    width:170px;height:170px;
+    border-radius:50%;
+    margin:10px auto 20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    border:10px solid var(--border);
+    position:relative;
+  }
+  .score-circle .pct{font-family:'Cairo',sans-serif;font-weight:800;font-size:2.1rem;}
+  .score-circle .frac{font-size:.85rem;color:var(--muted);margin-top:2px;}
+  .score-circle.green{border-color:var(--green);}
+  .score-circle.green .pct{color:var(--green);}
+  .score-circle.gold{border-color:var(--gold);}
+  .score-circle.gold .pct{color:#a5811a;}
+  .score-circle.red{border-color:var(--red);}
+  .score-circle.red .pct{color:var(--red);}
+  .result-msg{text-align:center;font-weight:700;color:var(--navy);margin-bottom:22px;font-size:1.05rem;}
+
+  .review-item{
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:14px 16px;
+    margin-bottom:10px;
+  }
+  .review-item.ok{border-right:5px solid var(--green);}
+  .review-item.bad{border-right:5px solid var(--red);}
+  .review-q{font-weight:700;color:var(--navy);margin-bottom:8px;line-height:1.7;}
+  .review-line{font-size:.85rem;margin-bottom:3px;line-height:1.7;}
+  .review-line .lbl-mini{color:var(--muted);font-weight:600;}
+  .review-line.ans-ok{color:var(--green);font-weight:700;}
+  .review-line.ans-bad{color:var(--red);font-weight:700;}
+
+  /* Flashcards */
+  .fc-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+  .flip-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:22px 18px;
+    margin-bottom:12px;
+    cursor:pointer;
+    min-height:70px;
+  }
+  .flip-card .fc-front{
+    font-weight:700;
+    color:var(--navy);
+    line-height:1.8;
+    font-size:.98rem;
+  }
+  .flip-card .fc-hint{
+    font-size:.75rem;
+    color:var(--gold);
+    margin-top:10px;
+    font-weight:700;
+  }
+  .flip-card .fc-back{
+    display:none;
+    margin-top:14px;
+    padding-top:14px;
+    border-top:1px dashed var(--border);
+    color:var(--green);
+    font-weight:600;
+    line-height:1.8;
+    font-size:.92rem;
+    white-space:pre-line;
+  }
+  .flip-card.open .fc-back{display:block;}
+  .flip-card.open{border-color:var(--gold);}
+
+  /* History */
+  .hist-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:14px 16px;
+    margin-bottom:10px;
+  }
+  .hist-info .hd{font-weight:700;color:var(--navy);font-size:.92rem;}
+  .hist-info .hs{font-size:.78rem;color:var(--muted);margin-top:3px;}
+  .hist-pct{
+    font-family:'Cairo',sans-serif;
+    font-weight:800;
+    font-size:1.15rem;
+    padding:8px 14px;
+    border-radius:12px;
+    min-width:56px;
+    text-align:center;
+  }
+  .hist-pct.green{background:#e9f7ee;color:var(--green);}
+  .hist-pct.gold{background:#fbf1d8;color:#a5811a;}
+  .hist-pct.red{background:#fceaea;color:var(--red);}
+
+  .empty-state{
+    text-align:center;
+    color:var(--muted);
+    padding:40px 10px;
+    font-size:.9rem;
+  }
+  .empty-state .em-icon{font-size:2.4rem;margin-bottom:10px;}
+
+  .loading{text-align:center;color:var(--muted);padding:30px;font-size:.9rem;}
+
+  @media (max-width:420px){
+    .stats-grid{grid-template-columns:repeat(3,1fr);}
+    .score-circle{width:145px;height:145px;}
+    .score-circle .pct{font-size:1.7rem;}
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand"><span class="dot"></span> بنك أسئلة الخدمات السحابية</div>
+    <button class="back-btn" id="backBtn" style="display:none;">رجوع</button>
+  </header>
+  <div id="screen"></div>
+</div>
+
+<script>
+/* ======================= DATA ======================= */
+
+// True/False questions
+const tfQuestions = [
+{id:1,statement:"من مميزات الحوسبة السحابية أنها تقلل الحاجة إلى شراء أجهزة جديدة.",answer:true},
+{id:2,statement:"الطالب لا يستطيع استخدام الخدمات السحابية بدون تسجيل الدخول.",answer:true},
+{id:3,statement:"Google Drive لا يسمح بحفظ الملفات الصوتية.",answer:false,correction:"يدعم Google Drive تخزين الملفات الصوتية."},
+{id:4,statement:"تعتبر خدمة Gmail مثالاً على الحوسبة السحابية.",answer:true},
+{id:5,statement:"من معوقات الحوسبة السحابية في التعليم ضعف الاتصال بالإنترنت.",answer:true},
+{id:6,statement:"الخوادم التي تكون داخل مؤسسة المستخدم تمثل الحوسبة السحابية العامة.",answer:false,correction:"والصحيح: تمثل الحوسبة السحابية الخاصة."},
+{id:7,statement:"أمن البيانات في الحوسبة السحابية يعتمد فقط على المستخدم وليس على مقدم الخدمة.",answer:false,correction:"والصحيح: يعتمد على المستخدم ومقدم الخدمة معًا."},
+{id:8,statement:"يمكن مشاركة الملفات عبر Google Drive باستخدام روابط إلكترونية.",answer:true},
+{id:9,statement:"تستخدم الحوسبة السحابية لتخزين الملفات فقط ولا تدعم تشغيل التطبيقات.",answer:false,correction:"والصحيح: تستخدم لتخزين الملفات وتشغيل التطبيقات والخدمات عبر الإنترنت."},
+{id:10,statement:"الحوسبة السحابية العامة مخصصة فقط للجهات الحكومية.",answer:false,correction:"والصحيح: متاحة لعامة المستخدمين والأفراد والشركات."},
+{id:11,statement:"الحوسبة السحابية تتطلب تثبيت جميع البرامج على جهاز المستخدم ليستطيع استخدامها.",answer:false,correction:"الحوسبة السحابية لا تتطلب تثبيت البرامج على جهاز المستخدم، بل يتم استخدامها عبر الإنترنت."},
+{id:12,statement:"تحتاج التطبيقات السحابية إلى اتصال بالإنترنت، ويعد ضعف الإنترنت من معوقات استخدامها.",answer:true},
+{id:13,statement:"من أمثلة الحوسبة السحابية الخاصة خدمات جوجل السحابية.",answer:false,correction:"خدمات جوجل السحابية مثل Google Drive تعد من الحوسبة السحابية العامة وليست الخاصة."},
+{id:14,statement:"كل مزود خدمة حوسبة سحابية هو نفسه مزود خدمة الإنترنت.",answer:false,correction:"مزود الحوسبة السحابية يختلف عن مزود خدمة الإنترنت."},
+{id:15,statement:"تتم المزامنة الآلية تلقائياً عند توفر الإنترنت بواسطة برنامج مساعد.",answer:true},
+{id:16,statement:"تغطية شبكة الهاتف المحمول أضيق من تغطية شبكات الإنترنت المنزلية.",answer:false,correction:"تغطية شبكة الهاتف المحمول عادة أوسع من تغطية شبكات الإنترنت المنزلية."},
+{id:17,statement:"خادم السحابة يديره المستخدم نفسه لتخزين البيانات.",answer:false,correction:"خادم السحابة يدار بواسطة مزود الخدمة السحابية."},
+{id:18,statement:"مزامنة الملفات تعني أن أي تعديل يظهر على جهازك فقط.",answer:false,correction:"التعديل يظهر على جميع الأجهزة المتصلة بالحساب بعد المزامنة."},
+{id:19,statement:"تعد خدمة iCloud / iTunes مثالاً على خدمات الصوتيات السحابية.",answer:true},
+{id:20,statement:"نموذج SaaS يتيح استخدام البرمجيات عبر الإنترنت باشتراك أو مجاناً.",answer:true},
+{id:21,statement:"في الحوسبة العامة لا يتم الاهتمام بأمن البيانات.",answer:false,correction:"الحوسبة العامة تهتم بأمن البيانات، مع اختلاف مستوى الأمان حسب مزود الخدمة."},
+{id:22,statement:"مركزية المهام تعني أن المستخدم يمتلك جميع البيانات المخزنة في السحابة.",answer:false,correction:"مركزية المهام تعني التركيز على احتياجات المستخدم والمهام التي ينفذها، وليس ملكية البيانات."},
+{id:23,statement:"توفر AWS خدمات استئجار المساحات السحابية.",answer:true},
+{id:24,statement:"التطبيقات السحابية لا تتعرض لأي أعطال لأنها متصلة دائماً بالإنترنت.",answer:false,correction:"قد تتعرض التطبيقات السحابية للأعطال، لكنها غالباً أقل من التطبيقات التقليدية."},
+{id:25,statement:"تتيح مايكروسوفت استخدام برنامج Word عبر الإنترنت للمستخدمين أصحاب الحسابات السحابية.",answer:true},
+{id:26,statement:"الحوسبة السحابية الهجينة تجمع بين خصائص السحابة العامة والخاصة.",answer:true},
+{id:27,statement:"لا يستطيع المستخدم معرفة المكان الفعلي الذي تحفظ فيه ملفاته داخل السحابة.",answer:true},
+{id:28,statement:"الدفع حسب الاستخدام من أهم مزايا الحوسبة السحابية.",answer:true},
+{id:29,statement:"الحوسبة السحابية لا تناسب المؤسسات ذات البنية التقنية الضعيفة.",answer:false,correction:"الحوسبة السحابية تساعد المؤسسات التي تمتلك بنية تقنية محدودة لأنها تقلل الحاجة إلى البنية المحلية."},
+{id:30,statement:"البنية التحتية للمكالمات تختلف تماماً عن البنية المستخدمة في الحوسبة السحابية.",answer:false,correction:"كلتاهما تعتمدان على بنية تحتية للشبكات والاتصالات."},
+{id:31,statement:"الحوسبة الشبكية تعرف أيضاً بالحوسبة المتوازية أو الموزعة.",answer:true},
+{id:32,statement:"يمكن الوصول إلى الملفات المخزنة سحابياً من أي جهاز متصل بالإنترنت.",answer:true},
+{id:33,statement:"تسمح خدمة IaaS بتثبيت أنظمة تشغيل متعددة وتخصيص الموارد حسب الحاجة.",answer:true},
+{id:34,statement:"يوفر Google Drive مساحة مجانية تبلغ 15 جيجابايت.",answer:true},
+{id:35,statement:"تساعد الحوسبة السحابية في توفير بيئة تعليمية موحدة.",answer:true},
+{id:36,statement:"لا يمكن استرجاع البيانات من الحوسبة السحابية إذا حذفت من الجهاز.",answer:false,correction:"يمكن استرجاعها إذا كانت ما زالت محفوظة في السحابة ولم تُحذف منها."},
+{id:37,statement:"تسهم الحوسبة السحابية في معالجة مشكلة نقص الكوادر التقنية.",answer:true},
+{id:38,statement:"نموذج PaaS يتيح للمستخدم استخدام تطبيق جاهز فقط دون تعديل.",answer:false,correction:"PaaS يوفر بيئة لتطوير التطبيقات وكتابة الأكواد، وليس مجرد استخدام تطبيق جاهز."},
+{id:39,statement:"يخشى بعض المستخدمين من عدم حذف الملفات نهائياً من خوادم السحابة.",answer:true},
+{id:40,statement:"المساحة السحابية التي يحصل عليها المستخدم تعد امتداداً لمساحة جهازه الشخصي.",answer:true},
+{id:41,statement:"الحوسبة السحابية في تعريفها الأول هي عبارة عن أجهزة كمبيوتر ضخمة تحتوي على مساحة تخزين هائلة يقوم المستخدمون برفع ملفاتهم عليها.",answer:true},
+{id:42,statement:"في الطرق التقليدية، يتم تشغيل برنامج Word عبر المتصفح دون الحاجة لتثبيته محلياً.",answer:false,correction:"الطرق التقليدية تتطلب تنصيب البرامج على الجهاز الشخصي لاستخدامها."},
+{id:43,statement:"تتيح الحوسبة السحابية إتاحة الملفات الشخصية للمستفيدين في أي مكان وزمان عبر أي جهاز متصل بالإنترنت.",answer:true},
+{id:44,statement:"جميع خدمات الحوسبة السحابية مدفوعة الأجر وتتطلب اشتراكاً شهرياً أو سنوياً.",answer:false,correction:"تنقسم الخدمات من حيث التكلفة إلى خدمات مجانية وخدمات مدفوعة."},
+{id:45,statement:"تعتبر تجربة Adobe Creative Cloud مثالاً على الخدمات السحابية المدفوعة.",answer:true},
+{id:46,statement:"يمكن لجميع المستخدمين الاطلاع على الملفات المرفوعة على سيرفرات الشركة السحابية بدون إذن صاحبها.",answer:false,correction:"لا يمكن لغير صاحبها الاطلاع عليها إلا إذا منح بيانات حسابه لشخص آخر."},
+{id:47,statement:"تمنح الشركات عند التسجيل مساحة تخزينية خاصة للمستخدم تصبح كأنها جهازه الشخصي.",answer:true},
+{id:48,statement:"يتطلب الحصول على الخدمات السحابية شراء جهاز حاسوب بمواصفات خارقة وعالية جداً.",answer:false,correction:"يكفي جهاز ذو إمكانيات متوسطة تكون كافية للاتصال بالإنترنت."},
+{id:49,statement:"يُفضل أن يكون اتصال الإنترنت ذو سرعة عالية لأنه يمثل حلقة الوصل بين المستخدم وبياناته وبرامجه.",answer:true},
+{id:50,statement:"نظام التشغيل ليس من العناصر الأساسية للحصول على الخدمات السحابية.",answer:false,correction:"نظام التشغيل عنصر أساسي يسمح بالاتصال بالإنترنت."},
+{id:51,statement:"يشبه مزود خدمة الحوسبة السحابية في معظم خصائصه مزود خدمة استضافة المواقع.",answer:true},
+{id:52,statement:"مصطلح Mainframe يشير إلى الحوسبة العنقودية.",answer:false,correction:"Mainframe هو الحوسبة باستخدام الحاسبات الكبيرة والمركزية."},
+{id:53,statement:"تُعرف الحوسبة الشبكية (Grid Computing) أيضاً بالحوسبة المتوازية أو الموزعة.",answer:true},
+{id:54,statement:"مصطلح Thin Client يطلق على الحوسبة الافتراضية.",answer:false,correction:"Thin Client يشير إلى الحوسبة عبر الأجهزة الطرفية خفيفة الإمكانات."},
+{id:55,statement:"الحوسبة المرافقية تُعرف تقنياً بمصطلح Utility Computing.",answer:true},
+{id:56,statement:"الحوسبة الافتراضية هي التقنية المعروفة باسم Virtualization.",answer:true},
+{id:57,statement:"تساهم الحوسبة السحابية في تقليل تكاليف الصيانة مثل النسخ الاحتياطي للبيانات.",answer:true},
+{id:58,statement:"تتطلب الحوسبة السحابية من الشركات شراء عتاد جديد باستمرار مثل الأقراص الصلبة.",answer:false,correction:"السحابة توفر العتاد ولا تحتاج الشركات لشراء عتاد جديد محلياً."},
+{id:59,statement:"المزامنة تعني تعديل الملف على جهاز معين دون تحديثه على بقية الأجهزة.",answer:false,correction:"المزامنة تعني إمكانية الوصول للملف المرفوع أو المعدل من أي جهاز حاسوب أو لوحي أو نقال."},
+{id:60,statement:"حجم الرسائل الإلكترونية التقليدية يتيح مشاركة ملفات حتى سعة 1 جيجابايت.",answer:false,correction:"لا يتجاوز حجم الرسائل التقليدية عادة 25 ميجابايت وتتغلب السحابة على ذلك بإرسال الروابط."},
+{id:61,statement:"يتيح تطبيق Google Drive ميزة التعديل المشترك للملفات بين أكثر من مستفيد.",answer:true},
+{id:62,statement:"يتطلب العمل المشترك للمهنيين سحابياً التواجد الفعلي في مكان واحد لإنجاز المشاريع.",answer:false,correction:"تتيح السحابة إنجاز وتطوير المشاريع المشتركة دون الحاجة للتواجد الفعلي."},
+{id:63,statement:"يساعد أخذ نسخ إضافية سحابياً على حماية البيانات المهمة في حال سرقة أو تعطل جهاز الكمبيوتر.",answer:true},
+{id:64,statement:"موقع Flickr هو أشهر موقع مخصص لتخزين ومشاركة الصور مع الأصدقاء.",answer:true},
+{id:65,statement:"مبدأ «الدفع حسب الاستخدام» يعني دفع رسوم ثابتة بغض النظر عن استهلاك الموارد.",answer:false,correction:"يعني أن المستخدم يدفع مقابل ما يستخدمه فقط."},
+{id:66,statement:"تضمن الشركات المزودة استمرارية الخدمة على مدار 24 ساعة بأفضل شكل.",answer:true},
+{id:67,statement:"ميزة «الخدمة الذاتية عند الطلب» تتطلب التفاعل البشري المباشر مع كل مقدم خدمة.",answer:false,correction:"توفر إمكانيات الحوسبة ذاتياً وتلقائياً عند الحاجة دون تفاعل مع كل مقدم خدمة."},
+{id:68,statement:"يعتمد تجميع الموارد في السحابة على نموذج المستأجر المتعدد (Multi-tenant).",answer:true},
+{id:69,statement:"«المرونة السريعة» تجعل الإمكانيات السحابية تظهر للمستخدم كأنها غير محدودة ومتاحة في أي وقت.",answer:true},
+{id:70,statement:"تعني «سرعة الحركة» صعوبة إعادة تقديم الموارد والمصادر التقنية.",answer:false,correction:"تعني إمكانية إعادة تقديم الموارد والمصادر بكل سهولة."},
+{id:71,statement:"تتمتع البيانات في السحابة بالأمن بفضل المركزية في حفظ البيانات والتحكم فيها.",answer:true},
+{id:72,statement:"تتيح واجهات تفاعل البرمجة التطبيقية (API) التفاعل مع برمجيات السحابة تماماً كالأجهزة.",answer:true},
+{id:73,statement:"تتطلب الصيانة السحابية إجراء عمليات وتحديثات على كافة أجهزة المستخدمين الشخصية.",answer:false,correction:"ترتبط عمليات الصيانة بالجهاز الخادم الرئيسي ولا تتطلب أي عمليات على أجهزة المستخدمين."},
+{id:74,statement:"«مركزية المستخدم» تعني أن التركيز ينصب على تعقيد البرامج نفسها بدلاً من احتياجات المستخدم.",answer:false,correction:"هذا تعريف مركزية المهام، أما مركزية المستخدم فتعني أن المستخدم يصبح مالكاً لما يخزنه ويستطيع مشاركته."},
+{id:75,statement:"انقطاع الإنترنت يؤثر سلباً على القدرة على تأدية العمل عند الاعتماد الكامل على السحابة.",answer:true},
+{id:76,statement:"تساعد تقنيات HTML5 وجافا سكربت في بناء تطبيقات تعمل بدون إنترنت ثم تزامن لاحقاً.",answer:true},
+{id:77,statement:"اللجوء للشركات الصغيرة المغمورة هو الحل الأمثل لمواجهة المخاوف الأمنية سحابياً.",answer:false,correction:"الحل هو اللجوء إلى الشركات الكبيرة ذات الموثوقية العالية والسمعة الجيدة."},
+{id:78,statement:"تسمح بعض الشركات المزودة مثل Google Cloud للمستخدم باختيار منطقة (Region) حفظ بياناته.",answer:true},
+{id:79,statement:"توفر شركة AWS مناطق قريبة جغرافياً لتقليل التأخير وزيادة الأمان.",answer:true},
+{id:80,statement:"وصلت تطبيقات الويب حالياً إلى نفس كفاءة ومستوى برامج سطح المكتب تماماً كـ Photoshop.",answer:false,correction:"لا تزال تطبيقات الويب تعاني من قصور مقارنة ببرامج سطح المكتب وتعمل الشركات على تطويرها."},
+{id:81,statement:"يعتبر تشفير البيانات أحد الحلول لمعالجة مشكلة أمن وخصوصية المعلومات.",answer:true},
+{id:82,statement:"تتوفر ضمانات مطلقة وكافية لمنع انتهاك حقوق الملكية الفكرية في البيئة السحابية.",answer:false,correction:"يُعد عدم وجود ضمانات كافية لمنع انتهاك الملكية الفكرية من معوقات الحوسبة السحابية."},
+{id:83,statement:"تضمن الموثوقية حذف الملفات فعلياً وبشكل مؤكد من السيرفر بمجرد حذفها بواسطة المستخدم.",answer:false,correction:"هناك مشكلة في الموثوقية بسبب عدم وجود ضمانات تؤكد الحذف الفعلي من السيرفر."},
+{id:84,statement:"يوفر التشفير في الخدمات السحابية المجانية أماناً كاملاً من الطرفين (End-to-End).",answer:false,correction:"الخدمات المجانية تقدم تشفيراً أساسياً عادياً، بينما المدفوعة توفر تشفيراً كاملاً متقدماً."},
+{id:85,statement:"في الخدمات السحابية المجانية، تمتلك الشركة المزودة مفاتيح التشفير وتستطيع الوصول للبيانات.",answer:true},
+{id:86,statement:"يتحكم المستخدم بمفاتيح التشفير ولا يمتلكها مزود الخدمة في الخدمات السحابية المدفوعة.",answer:true},
+{id:87,statement:"تعتبر الحوسبة السحابية الخاصة (Private Cloud) مفتوحة ومتاحة لجميع عامة الناس.",answer:false,correction:"هي مغلقة لعدد محدد من العملاء مثل بنك أو جامعة أو حكومة."},
+{id:88,statement:"تعتبر خدمة Google Drive وموقع YouTube من أمثلة السحابة العامة (Public Cloud).",answer:true},
+{id:89,statement:"السحابة المشتركة تقتصر على مؤسسات لها نفس الهدف وتشارك في النفقات لتوفير أمن عالٍ.",answer:true},
+{id:90,statement:"تجمع السحابة الهجينة (Hybrid Cloud) بين خصائص السحب العامة والخاصة.",answer:true},
+{id:91,statement:"تعتبر مواقع التسوق الضخمة مثل سوق أمازون أمثلة على السحابة المشتركة.",answer:false,correction:"هي مثال على السحابة الهجينة."},
+{id:92,statement:"نموذج SaaS يعني «المنصة كخدمة».",answer:false,correction:"SaaS هي «البرمجيات كخدمة»، بينما المنصة كخدمة هي PaaS."},
+{id:93,statement:"في نموذج البرمجيات كخدمة (SaaS)، يستأجر المستخدم البرمجيات والأجهزة بكلفة بسيطة دون الحاجة لتثبيتها.",answer:true},
+{id:94,statement:"يُعد تطبيق Google Classroom مثالاً تعليمياً على نموذج SaaS.",answer:true},
+{id:95,statement:"يوفر نموذج PaaS بيئة جاهزة للمطورين تركز على كتابة الكود دون القلق بشأن البنية التحتية.",answer:true},
+{id:96,statement:"يعتبر Google App Engine و Heroku من أمثلة نموذج البنية التحتية كخدمة (IaaS).",answer:false,correction:"هما مثالان على نموذج المنصات كخدمة PaaS."},
+{id:97,statement:"يمنح نموذج IaaS المستخدم تحكماً كاملاً في اختيار نظام التشغيل والبرامج المنصبة.",answer:true},
+{id:98,statement:"خوادم Amazon EC2 و Microsoft Azure Virtual Machines تعتبر أمثلة لنموذج IaaS.",answer:true},
+{id:99,statement:"يتكون نظام الحوسبة السحابية من ثلاثة أطراف أساسية فقط.",answer:false,correction:"يتكون من 4 أطراف أساسية: مالك البيانات، مستخدم السحابة، خادم السحابة، والمدقق."},
+{id:100,statement:"«المدقق» في السحابة هو طرف ثالث مستقل يستعين به مالك البيانات لتقييم مستوى الأمان.",answer:true},
+{id:101,statement:"تتم المزامنة الآلية يدوياً فقط برفع الملفات ملفاً تلو الآخر عبر المتصفح.",answer:false,correction:"المزامنة الآلية هي نقل الملفات بواسطة برنامج مساعد من المزود تلقائياً بمجرد الاتصال بالإنترنت."},
+{id:102,statement:"يعتبر نظام التشغيل Chrome OS مثالاً على أنظمة التشغيل السحابية.",answer:true},
+{id:103,statement:"شركة VMware هي عبارة عن خدمة تخزين سحابي مجانية وليست شركة تقنيات محاكاة افتراضية.",answer:false,correction:"هي شركة تقنيات محاكاة افتراضية وليست خدمة سحابية بذاتها."},
+{id:104,statement:"توقفت خدمات GoGrid السحابية تقريباً عام 2018 بعد الاستحواذ عليها من شركة Datapipe.",answer:true},
+{id:105,statement:"تُعد شركة Salesforce رائدة ومتخصصة في تقديم نظام إدارة علاقات العملاء (CRM) كخدمة (SaaS).",answer:true},
+{id:106,statement:"تتميز شركة Google Cloud بقوة متقدمة في مجالي تحليل البيانات الضخمة (Big Data) والذكاء الاصطناعي.",answer:true},
+{id:107,statement:"تمنح خدمة Google Drive مساحة تخزينية مجانية قدرها 50 جيجابايت لكل حساب.",answer:false,correction:"تمنح مساحة مجانية قدرها 15 جيجابايت."},
+{id:108,statement:"لا تتيح «مستندات جوجل» (Google Docs) إمكانية ترجمة المستندات أو إرسالها بالبريد الإلكتروني.",answer:false,correction:"تتيح ترجمة المستندات وإرسالها بالبريد مباشرة."},
+{id:109,statement:"يُستخدم تطبيق Kahoot التعليمي لتقديم ألعاب تفاعلية تعتمد على السرعة والتنافس بين الطلاب.",answer:true},
+{id:110,statement:"تتيح الميزة المجانية في برنامج Zoom عقد اجتماعات بلا حد زمني ولأي عدد من الحضور.",answer:false,correction:"الحساب المجاني يتيح اجتماعات حتى 40 دقيقة فقط بحد أقصى 100 مشارك."}
+];
+
+// Multiple-choice questions
+const mcqQuestions = [
+{id:1,q:"الاستخدام المباشر للإنترنت لتقديم الخدمات الحاسوبية ومشاركة المصادر والبرامج هو تعريف لـ:",choices:["الحوسبة العنقودية","الحوسبة السحابية","الحوسبة الشبكية","الحوسبة الافتراضية"],correct:1},
+{id:2,q:"أي مما يلي يُعد مثالاً على الخدمات السحابية المدفوعة باشتراك شهري أو سنوي؟",choices:["Gmail","Adobe Creative Cloud","Google Docs","YouTube"],correct:1},
+{id:3,q:"العناصر الأساسية للحصول على الخدمات السحابية تبلغ:",choices:["3 عناصر","4 عناصر","5 عناصر","6 عناصر"],correct:2},
+{id:4,q:"العنصر الذي يُعد حلقة الوصل بين المستخدم وبياناته وبرامجه في السحابة هو:",choices:["نظام التشغيل","اتصال شبكة الإنترنت","متصفح الإنترنت","المكون المادي للكمبيوتر"],correct:1},
+{id:5,q:"مصطلح الحوسبة باستخدام الحاسبات الكبيرة والمركزية هو:",choices:["Thin Client","Mainframe","Virtualization","Utility Computing"],correct:1},
+{id:6,q:"تسمى الحوسبة الشبكية (Grid Computing) أيضاً بـ:",choices:["الحوسبة العنقودية","الحوسبة الافتراضية","الحوسبة الموزعة أو المتوازية","الحوسبة المرافقية"],correct:2},
+{id:7,q:"مصطلح Thin Client يشير إلى:",choices:["الأجهزة الطرفية خفيفة الإمكانات","أجهزة الحاسوب الفائقة","مراكز البيانات الكبرى","خوادم قواعد البيانات"],correct:0},
+{id:8,q:"التقنية التي تعني تشغيل بيئات وهمية أو افتراضية تُسمى:",choices:["Virtualization","Mainframe","Utility","Cluster"],correct:0},
+{id:9,q:"تتغلب الحوسبة السحابية على محدودية حجم الرسائل البريدية (25 ميجابايت) عن طريق:",choices:["ضغط الملفات تلقائياً","رفع الملفات على السحابة وإرسال روابطها","تقليل جودة الملفات","تقسيم الرسالة لعدة أجزاء"],correct:1},
+{id:10,q:"أشهر موقع متخصص في تقديم خدمة تخزين ومشاركة الصور مع الآخرين هو:",choices:["Dropbox","Flickr","Salesforce","Rackspace"],correct:1},
+{id:11,q:"النموذج الذي يعتمد على تجميع موارد المزود لخدمة مستخدمين متعددين هو:",choices:["المستأجر المنفرد","المستأجر المتعدد (Multi-tenant)","المالك المستقل","العميل المباشر"],correct:1},
+{id:12,q:"الميزة السحابية التي تضمن عمل الخدمات بانتظام ودون انقطاع طوال اليوم هي:",choices:["استمرارية الخدمة","سرعة الحركة","الخدمة الذاتية","تجميع الموارد"],correct:0},
+{id:13,q:"حل مشكلة انقطاع اتصال الإنترنت عند استخدام التطبيقات السحابية يعتمد على تقنيات:",choices:["PHP و C++","HTML5 وجافا سكربت","Python و SQL","Java و Swift"],correct:1},
+{id:14,q:"لتفادي المخاوف الأمنية المتعلقة باختراق البيانات أو بيعها، ينبغي التعامل مع:",choices:["الشركات الناشئة","الشركات الكبيرة ذات الموثوقية والسمعة الجيدة","المزودين المجانيين فقط","السحب العامة المفتوحة بدون تشفير"],correct:1},
+{id:15,q:"توفر شركة AWS مراكز بيانات في مناطق مثل فرنسا والبحرين والإمارات بهدف:",choices:["زيادة التكلفة على المستخدم","تقليل التأخير وزيادة الأمان","تعقيد الوصول للبيانات","إغلاق الحسابات المحلية"],correct:1},
+{id:16,q:"التشفير الكامل والمتقدم من الطرفين (End-to-End Encryption) يتوفر في:",choices:["الخدمات السحابية المجانية","الخدمات السحابية المدفوعة","الحوسبة العنقودية فقط","كافة البريد الإلكتروني المجاني"],correct:1},
+{id:17,q:"تكون مفاتيح التشفير مملوكة للشركة المزودة (Server-side) في حالة:",choices:["الخدمات المدفوعة","الخدمات المجانية","السحابة الخاصة بالبنوك","خوادم IaaS"],correct:1},
+{id:18,q:"نوع الحوسبة السحابية المغلقة لعدد محدود من العملاء كجامعة أو بنك يُسمى:",choices:["السحابة العامة","السحابة الخاصة (Private Cloud)","السحابة المشتركة","السحابة الهجينة"],correct:1},
+{id:19,q:"خدمة YouTube تندرج تحت نموذج السحابة:",choices:["الخاصة","العامة (Public Cloud)","المشتركة","الهجينة"],correct:1},
+{id:20,q:"مواقع التسوق الضخمة مثل موقع سوق أمازون تُعتبر مثالاً على السحابة:",choices:["الخاصة","المشتركة","الهجينة (Hybrid Cloud)","العامة"],correct:2},
+{id:21,q:"البرمجيات التي يتم ترخيصها وتوفيرها للعملاء للتطبيقات الجاهزة عبر المتصفح تمثل نموذج:",choices:["IaaS","PaaS","SaaS","Hardware as a Service"],correct:2},
+{id:22,q:"أي من التطبيقات التالية يعتبر مثالاً على نموذج البرمجيات كخدمة (SaaS)؟",choices:["Google Docs","Google App Engine","Amazon EC2","Heroku"],correct:0},
+{id:23,q:"النموذج السحابي الذي يوفر بيئة جاهزة للمطورين لكتابة الأكواد وتطوير البرامج هو:",choices:["SaaS","PaaS (المنصات كخدمة)","IaaS","DaaS"],correct:1},
+{id:24,q:"تعتبر منصتا Heroku و Google App Engine من أشهر الأمثلة على نموذج:",choices:["PaaS","IaaS","SaaS","Cloud Storage"],correct:0},
+{id:25,q:"يقدم نموذج البنية التحتية كخدمة (IaaS) للمستخدم إمكانية التحكم الكامل في:",choices:["صيانة المكونات المادية للمزود","نظام التشغيل والبرامج والتطبيقات المنصبة","تصميم مراكز البيانات","مفاتيح التشفير الخاصة بالشركات الأخرى"],correct:1},
+{id:26,q:"خدمة إنشاء الخوادم الافتراضية Amazon EC2 تُصنف ضمن نموذج:",choices:["SaaS","PaaS","IaaS","FaaS"],correct:2},
+{id:27,q:"الطرف المسؤول عن إدارة السيرفرات وتقديم المساحات والموارد في نظام السحابة هو:",choices:["مالك البيانات","خادم السحابة (Cloud Server)","مستخدم السحابة","المدقق"],correct:1},
+{id:28,q:"المستقل الذي يراجع ويقيم مستويات الأمان في نظام الحوسبة السحابية هو:",choices:["مالك البيانات","المدقق (Auditor)","مستخدم السحابة","المطور"],correct:1},
+{id:29,q:"نقل الملفات تلقائياً عبر برنامج مساعد بمجرد الاتصال بالإنترنت يُعرف بـ:",choices:["الرفع اليدوي","المزامنة الآلية","النسخ التقليدي","التثبيت المحلي"],correct:1},
+{id:30,q:"أي من الخدمات التالية تُعد مثالاً لخدمات الصوتيات السحابية؟",choices:["Soundcloud","Dropbox","Google Docs","Box"],correct:0},
+{id:31,q:"نظام تشغيل سحابي يتيح تشغيل كافة التطبيقات مباشرة من المتصفح هو:",choices:["Windows 11","Chrome OS","Ubuntu Desktop","macOS Sonoma"],correct:1},
+{id:32,q:"شركة تقنيات محاكاة افتراضية وليست خدمة سحابية بذاتها وتعتبر ركيزة للبنية الافتراضية:",choices:["GoGrid","VMware","Rackspace","Salesforce"],correct:1},
+{id:33,q:"تميزت خدمة GoGrid السحابية بتقديم بنية تحتية لـ:",choices:["استضافة أنظمة افتراضية لـ Linux و Windows","تطبيقات المكتب فقط","تطوير ألعاب الجوال","تصميم الصور"],correct:0},
+{id:34,q:"شركة Salesforce متخصصة أساساً في تقديم تطبيقات سحابية في مجال:",choices:["إدارة علاقات العملاء (CRM)","معالجة الصور","تصميم الشبكات","نظم تشغيل الهواتف"],correct:0},
+{id:35,q:"يُعرف تطبيق Rackspace السحابي بأنه يركز بشكل أساسي على نموذج:",choices:["SaaS","PaaS","IaaS","CRM"],correct:2},
+{id:36,q:"تشتهر شركة مايكروسوفت بنظامها السحابي لتشغيل تطبيقات النوافذ وتخزين البيانات وهو:",choices:["Windows Azure","Chrome OS","Google Cloud Platform","App Engine"],correct:0},
+{id:37,q:"تتميز Google Cloud بقوة استثنائية في مجالات:",choices:["الطباعة والتجارة الورقية","تحليل البيانات الضخمة (Big Data) والذكاء الاصطناعي (AI)","التصنيع المادي للحواسب","إدارة الشبكات المحلية"],correct:1},
+{id:38,q:"يهدف استخدام السحابة في التعليم لتخفيض الكوادر التقنية من خلال:",choices:["الاستغناء عن المعلمين","توفير البديل للكوادر التقنية النادرة والمتخصصة","إلغاء وظائف الإدارة","تقليل عدد الطلاب"],correct:1},
+{id:39,q:"يتولى دور فحص سجلات الدخول وإدارة جدول المدرسة وسجلات المعلمين في السحابة:",choices:["الطالب","الإدارة المدرسية","ولي الأمر","المدقق الخارجي"],correct:1},
+{id:40,q:"يستطيع المعلم استخدام السحابة التعليمية في:",choices:["رفع المادة التعليمية وإعداد العروض التفاعلية","تصنيع الأجهزة المدرسية","دفع فاتورة الكهرباء","شراء الهواتف للطلاب"],correct:0},
+{id:41,q:"يستفيد الطالب سحابياً من خلال:",choices:["تقليل تكاليف الطباعة والورقيات وإرسال الواجبات إلكترونياً","صيانة الخوادم الرئيسية","تعديل درجات الامتحانات بنفسهم","بيع البرامج للشركات"],correct:0},
+{id:42,q:"الشعار الأساسي الذي تعمل وفق نظامه تطبيقات جوجل التعليمية هو:",choices:["الاحتكار البرمجي","جمع وترتيب معلومات العالم وجعلها متاحة ومفيدة","بيع الإعلانات للطلاب","فرض رسوم على المدارس"],correct:1},
+{id:43,q:"تضمن ميزة «الحفظ التلقائي» في تطبيقات جوجل:",choices:["منع ضياع المستندات والملفات","زيادة حجم الملفات","استهلاك الذاكرة المحلية","إغلاق الملف فوراً"],correct:0},
+{id:44,q:"توفر خدمة Google Drive مساحة تخزين مجانية تبلغ:",choices:["5 جيجابايت","10 جيجابايت","15 جيجابايت","20 جيجابايت"],correct:2},
+{id:45,q:"الصيغ مثل (ZIP, RAR, tar) تندرج في Google Drive تحت ملفات:",choices:["الصور","الأرشيف","الأكواد","الصوت"],correct:1},
+{id:46,q:"الصيغ مثل (HTML, CSS, PHP) تدعمها خدمة Google Drive وتُعرف بـ:",choices:["ملفات الفيديو","الأكواد والرموز","المستندات النصية","الصور المتجهية"],correct:1},
+{id:47,q:"المعادل السحابي لبرنامج معالج النصوص Word من تطبيقات جوجل هو:",choices:["Google Sheets","Google Docs","Google Slides","Google Forms"],correct:1},
+{id:48,q:"يُستخدم تطبيق «شرائح جوجل» (Google Slides) في:",choices:["إجراء عمليات الحساب المالي","إنشاء وتعديل العروض التقديمية تفاعلياً","كتابة الأكواد","تصميم قواعد البيانات"],correct:1},
+{id:49,q:"التطبيق السحابي المخصص لإنشاء كتيبات الدرجات وتتبع الحضور وتحليل بيانات الطلاب هو:",choices:["Google Docs","Google Sheets","Google Slides","Google Classroom"],correct:1},
+{id:50,q:"الأداة السحابية المثالية لإنشاء الاستبيانات والاختبارات الإلكترونية وتصحيحها هي:",choices:["Google Forms","Google Drive","Dropbox","Kahoot"],correct:0},
+{id:51,q:"المحور الذي يعنى بمراقبة تقدم الطالب باستمرار عبر البيانات المجمعة من الأنشطة هو:",choices:["الاختبارات الإلكترونية","تتبع الأداء (Performance Tracking)","تحليل سلوك الشراء","المزامنة اليدوية"],correct:1},
+{id:52,q:"دراسة سلوك الطالب داخل بيئات التعلم الرقمية وتوقع مستواهم تُعرف بـ:",choices:["تحليل بيانات الطالب (Learning Analytics)","المزامنة الآلية","الحوسبة المرافقية","إدارة علاقات العملاء"],correct:0},
+{id:53,q:"خيار حسابات Dropbox المخصص للشركات والفرق الجماعية هو:",choices:["Basic","Plus","Professional","Business"],correct:3},
+{id:54,q:"تتميز منصة Kahoot التعليمية بـ:",choices:["الاعتماد على نظام الألعاب والتنافس التفاعلي","تقديم المحاضرات النصية الطويلة","إنشاء قواعد البيانات","تعديل الصور الاحترافي"],correct:0},
+{id:55,q:"من قيود استخدام نماذج جوجل (Google Forms):",choices:["تكلفتها العالية جداً","خيارات التصميم المحدودة وضرورة الاتصال بالإنترنت","عدم إمكانية مشاركتها مع الطلاب","استهلاك مساحة القرص الصلب"],correct:1},
+{id:56,q:"أفضل وأكبر شبكة تواصل مهني لبناء العلاقات وتصفح الوظائف هي:",choices:["Facebook","LinkedIn","Instagram","Twitter"],correct:1},
+{id:57,q:"أداة الذكاء الاصطناعي المدمجة في تطبيقات Microsoft 365 هي:",choices:["Microsoft Copilot","Google Gemini","ChatGPT","Siri"],correct:0},
+{id:58,q:"خدمة AWS Lambda من شركة أمازون تندرج تحت مفهوم:",choices:["التخزين المباشر","الحوسبة بدون سيرفرات (Serverless)","البريد الإلكتروني","أنظمة التشغيل السحابية"],correct:1},
+{id:59,q:"تشبه الميزة التنافسية لخدمات AWS من حيث «الدفع حسب الاستخدام» فاتورة:",choices:["شراء العقارات","الكهرباء","الاشتراك السنوي المغلق","التذاكر المسبقة"],correct:1},
+{id:60,q:"الحد الأقصى لزمن الاجتماع في الحساب المجاني لبرنامج Zoom هو:",choices:["20 دقيقة","40 دقيقة","60 دقيقة","مفتوح بلا حد"],correct:1},
+{id:61,q:"الميزة التنافسية في تطبيق Socrative التي تحول الاختبار لمنافسة جماعية تفاعلية هي:",choices:["Exit Ticket","Space Race (سباق الفضاء)","Quick Poll","True/False"],correct:1},
+{id:62,q:"ميزة Exit Ticket في تطبيق Socrative تُستخدم لـ:",choices:["حجز تذاكر خروج","معرفة مدى فهم الطلاب واستيعابهم في نهاية الحصة","إنهاء برنامج Zoom","مسح الإجابات"],correct:1},
+{id:63,q:"التطبيق السحابي الشهير المتخصص في التصميم الجرافيكي وإنشاء العروض هو:",choices:["Canva","Socrative","AWS EC2","Heroku"],correct:0},
+{id:64,q:"يُعرف أسلوب التخزين الذكي للملفات في خدمات أمازون باسم:",choices:["Amazon EC2","Amazon S3","Amazon RDS","AWS Lambda"],correct:1},
+{id:65,q:"خدمة قواعد البيانات المدارة في منصة AWS هي:",choices:["Amazon RDS","Amazon S3","Microsoft Teams","Google Docs"],correct:0},
+{id:66,q:"«مركزية المهام» في الحوسبة السحابية تركّز أساساً على:",choices:["تعقيد المكونات المادية","احتياجات المستخدمين وكيفية تلبية التطبيقات لها","عدد السيرفرات المتاحة","سرعة الإنترنت فقط"],correct:1},
+{id:67,q:"أي من التطبيقات التالية يمثل خدمة سحابية متخصصة في تحرير الصور أونلاين؟",choices:["Photoshop Express","Google Sheets","Zoom","Jolicloud"],correct:0},
+{id:68,q:"الميزة الرئيسية لاستخدام السحابة في المؤسسات الناشئة هي:",choices:["انخفاض تكلفة البنية التحتية","زيادة الحاجة للموظفين","تعقيد العمليات","بطء التنفيذ"],correct:0},
+{id:69,q:"لتتبع التعديلات ومعرفة ما قام به كل طالب في المستند المشترك، تُستخدم ميزة:",choices:["تتبع تطور التلاميذ / سجل المراجعات","المزامنة اليدوية","التشفير الكامل","سباق الفضاء"],correct:0},
+{id:70,q:"يُعتبر تطبيق NotebookLM مثالاً على التطبيقات السحابية المخصصة في:",choices:["تحليل النصوص والاستفادة من الذكاء الاصطناعي","عقد الاجتماعات المرئية","إدارة الشبكات المادية","التصحيح الآلي للورقيات"],correct:0}
+];
+
+// Flashcards (open-ended: complete, term, name-three)
+const flashcards = [
+// -- أكمل العبارات --
+{id:"c1",cat:"أكمل العبارة",front:"من الاستخدامات التعليمية لتطبيق جداول بيانات Google Sheets:",back:"تنظيم بيانات الطلاب، وإجراء العمليات الحسابية، وإعداد الجداول والرسوم البيانية."},
+{id:"c2",cat:"أكمل العبارة",front:"من مصطلحات الحوسبة السحابية (النماذج الثلاثة الشهيرة):",back:"SaaS – PaaS – IaaS\n(يكفي ذكر أي مصطلح إذا كان السؤال يطلب مثالاً واحداً)"},
+{id:"c3",cat:"أكمل العبارة",front:"من أنواع الحوسبة السحابية:",back:"• الحوسبة السحابية العامة (Public Cloud)\n• الحوسبة السحابية الخاصة (Private Cloud)\n• الحوسبة السحابية الهجينة (Hybrid Cloud)"},
+{id:"c4",cat:"أكمل العبارة",front:"الأطراف المكونة لنظام الحوسبة السحابية:",back:"• مزود الخدمة السحابية (Cloud Provider)\n• المستخدم أو العميل (User/Client)\n• شبكة الإنترنت"},
+{id:"c5",cat:"أكمل العبارة",front:"من أمثلة خدمات الحوسبة السحابية:",back:"Google Drive – OneDrive – iCloud – Dropbox – Gmail"},
+{id:"c6",cat:"أكمل العبارة",front:"مشاركة الملفات وإمكانية إرسالها بسهولة عبر البريد الإلكتروني يسمى:",back:"مشاركة الملفات (File Sharing)"},
+{id:"c7",cat:"أكمل العبارة",front:"من أمثلة مزودي الخدمات السحابية:",back:"Google – Microsoft – Amazon Web Services (AWS) – Apple"},
+{id:"c8",cat:"أكمل العبارة",front:"نظام تشغيل يمكنك من الاستفادة من جميع تطبيقات النظام على الإنترنت هو:",back:"Chrome OS"},
+{id:"c9",cat:"أكمل العبارة",front:"من الخدمات التي تقدمها جوجل في مجال الحوسبة السحابية:",back:"Google Drive – Google Docs – Google Sheets – Google Slides – Google Forms – Google Classroom"},
+{id:"c10",cat:"أكمل العبارة",front:"من أنواع الملفات التي يمكن تخزينها في Google Drive:",back:"مستندات Word، ملفات PDF، العروض التقديمية PowerPoint، جداول Excel، الصور، الفيديوهات، الملفات الصوتية."},
+// -- اذكر المصطلح العلمي --
+{id:"t1",cat:"اذكر المصطلح",front:"أجهزة كمبيوتر ضخمة تحتوي على مساحة تخزين هائلة يقوم المستخدمون برفع ملفاتهم عليها ليتم تخزينها، أو هي استخدام الإنترنت لتقديم الخدمات الحاسوبية عبر مشاركة المصادر والبرامج.",back:"الحوسبة السحابية (Cloud Computing)"},
+{id:"t2",cat:"اذكر المصطلح",front:"حوسبة تعتمد على استخدام الحاسبات الكبيرة والمركزية لمعالجة كميات هائلة من البيانات.",back:"الحوسبة باستخدام الحاسبات الكبيرة (Mainframe)"},
+{id:"t3",cat:"اذكر المصطلح",front:"حوسبة يتم فيها توزيع المهام والمعالجة على عدة أجهزة حاسوبية مترابطة شبكياً وتسمى أيضاً الحوسبة المتوازية.",back:"الحوسبة الشبكية (Grid Computing / Distributed Computing)"},
+{id:"t4",cat:"اذكر المصطلح",front:"الحوسبة المستندة إلى استخدام أجهزة طرفية ذات إمكانات خفيفة تعتمد كلياً على الخادم الرئيسي.",back:"الحوسبة عبر الأجهزة الطرفية (Thin Client)"},
+{id:"t5",cat:"اذكر المصطلح",front:"نمط حوسبة يتم فيه تقديم الموارد الحاسوبية كخدمة مدفوعة بحسب الاستهلاك الفعلي مثل خدمات الكهرباء والماء.",back:"الحوسبة المرافقية (Utility Computing)"},
+{id:"t6",cat:"اذكر المصطلح",front:"تقنية تسمح بإنشاء بيئات وهمية أو افتراضية لموارد الحوسبة مثل أنظمة التشغيل والسيرفرات.",back:"الحوسبة الافتراضية (Virtualization)"},
+{id:"t7",cat:"اذكر المصطلح",front:"العملية التي تتيح تحديث البيانات والملفات تلقائياً أو يدوياً لتكون متاحة ومتطابقة على جميع أجهزة المستفيد (حاسوب، لوحي، هاتف).",back:"مزامنة الملفات (File Synchronization)"},
+{id:"t8",cat:"اذكر المصطلح",front:"النموذج التقني الذي يتم فيه تجميع موارد المزود الخدمية لخدمة مستخدمين متعددين مع فصل بيانات كل مستخدم.",back:"نموذج المستأجر المتعدد (Multi-tenant)"},
+{id:"t9",cat:"اذكر المصطلح",front:"قدرة النظام السحابي على العمل من مواقع مختلفة دون تأثر كفاءة الخدمة بالأعطال المحلية.",back:"الموثوقية والاعتماد (Reliability & Dependability)"},
+{id:"t10",cat:"اذكر المصطلح",front:"برمجيات مدمجة تتيح للتطبيقات السحابية التفاعل مع البرامج والأجهزة الأخرى بنفس طريقة التفاعل مع الحاسب.",back:"واجهات تفاعل البرمجة التطبيقية (API)"},
+{id:"t11",cat:"اذكر المصطلح",front:"خاصية تجعل التركيز ينصب على تلبية احتياجات المستفيدين وكيفية تحقيقها عبر التطبيقات بدلاً من التركيز على تعقيد البرمجيات.",back:"مركزية المهام (Task-Centricity)"},
+{id:"t12",cat:"اذكر المصطلح",front:"التشفير المتقدم المعتمد في الخدمات المدفوعة والذي لا يسمح لأحد حتى الشركة المزودة بالاطلاع على البيانات سوى المالك.",back:"التشفير من الطرفين (End-to-End Encryption)"},
+{id:"t13",cat:"اذكر المصطلح",front:"سحابة تكون خدماتها مغلقة ومقتصرة على عدد محدد من العملاء مثل بنك أو جامعة أو مؤسسة حكومية.",back:"الحوسبة السحابية الخاصة (Private Cloud)"},
+{id:"t14",cat:"اذكر المصطلح",front:"سحابة متاحة لجميع الأفراد والعملاء عبر شبكة الإنترنت العامة مثل Google Drive و YouTube.",back:"الحوسبة السحابية العامة (Public Cloud)"},
+{id:"t15",cat:"اذكر المصطلح",front:"سحابة تقتصر خدماتها على مؤسسات أو شركات تتشارك في نفس الأهداف وتتشارك في النفقات مقابل أمن عالٍ.",back:"الحوسبة السحابية المشتركة (Community Cloud)"},
+{id:"t16",cat:"اذكر المصطلح",front:"سحابة تجمع بين خصائص ومميزات السحب العامة والخاصة معاً مثل مواقع التسوق الكبرى.",back:"الحوسبة السحابية الهجينة (Hybrid Cloud)"},
+{id:"t17",cat:"اذكر المصطلح",front:"النموذج السحابي الذي يوفر برامج وتطبيقات جاهزة للاستخدام الفوري عبر المتصفح دون تثبيت أو صيانة محلياً.",back:"البرمجيات كخدمة (SaaS)"},
+{id:"t18",cat:"اذكر المصطلح",front:"النموذج السحابي الذي يوفر بيئة تطوير متكاملة (أدوات، قواعد بيانات، أنظمة) تتيح للمطورين كتابة الأكواد ونشر التطبيقات.",back:"المنصات كخدمة (PaaS)"},
+{id:"t19",cat:"اذكر المصطلح",front:"النموذج السحابي الذي يوفر بنية افتراضية من سيرفرات وتخزين وشبكات مع منح المستخدم التحكم الكامل في نظام التشغيل.",back:"البنية التحتية كخدمة (IaaS)"},
+{id:"t20",cat:"اذكر المصطلح",front:"طرف مستقل وموثوق (طرف ثالث) يستعين به مالك البيانات لمراجعة وتقييم مستوى الأمان والخصوصية في النظام السحابي.",back:"المدقق (Auditor)"},
+{id:"t21",cat:"اذكر المصطلح",front:"نقل الملفات المرفوعة أو المعدلة تلقائياً عبر برنامج مساعد من مزود الخدمة بمجرد توفر اتصال بالإنترنت.",back:"المزامنة الآلية (Automatic Sync)"},
+{id:"t22",cat:"اذكر المصطلح",front:"تقنية تسمح بحفظ وتخزين الملفات على سيرفرات مزود الخدمة عبر الإنترنت للوصول إليها في أي زمان ومكان.",back:"التخزين السحابي (Cloud Storage)"},
+{id:"t23",cat:"اذكر المصطلح",front:"خدمة سحابية تتيح رفع المكتبات الصوتية والاستماع إليها وشراء المقاطع عبر خوادم السحابة.",back:"الصوتيات السحابية (Cloud Audio Services)"},
+{id:"t24",cat:"اذكر المصطلح",front:"نظام تشغيل يعتمد كلياً على المتصفح والإنترنت للاستفادة من كافة التطبيقات المتاحة دون حاجة لتثبيت محلي.",back:"نظام التشغيل السحابي (Cloud OS)"},
+{id:"t25",cat:"اذكر المصطلح",front:"حزمة التطبيقات السحابية المجانية المقدمة من جوجل لخدمة التعليم وإدارة المستندات والملفات.",back:"تطبيقات جوجل التعليمية (Google Workspace / Google Apps)"},
+{id:"t26",cat:"اذكر المصطلح",front:"اختبارات يتم إنشاؤها وتقديمها وتصحيحها آلياً عبر منصات سحابية مثل Google Forms.",back:"الاختبارات الإلكترونية (Online Assessments)"},
+{id:"t27",cat:"اذكر المصطلح",front:"عملية مراقبة تقدم الطالب بشكل مستمر عبر البيانات المجمعة من الأنشطة والواجبات والتفاعل الرقمي.",back:"تتبع الأداء (Performance Tracking)"},
+{id:"t28",cat:"اذكر المصطلح",front:"استخدام الذكاء الاصطناعي وتقنيات تحليل البيانات لدراسة سلوك الطالب وتوقع مستواهم وتحسين المحتوى.",back:"تحليل بيانات الطالب (Learning Analytics)"},
+{id:"t29",cat:"اذكر المصطلح",front:"ميزة في تطبيق Socrative تقوم بتحويل الاختبار التقليدي إلى منافسة تفاعلية جماعية تشبه السباق.",back:"سباق الفضاء (Space Race)"},
+{id:"t30",cat:"اذكر المصطلح",front:"أداة تقييم تُستخدم في نهاية الحصة الدراسية لقياس مدى استيعاب الطلاب وفهمهم للمفهوم المشروح.",back:"تذكرة الخروج (Exit Ticket)"},
+// -- اذكر ثلاثة من --
+{id:"l1",cat:"اذكر ثلاثة من",front:"اذكر ثلاثة عناصر من العناصر الأساسية الخمسة للحصول على الخدمات السحابية.",back:"• توفير اتصال بشبكة الإنترنت\n• نظام تشغيل يسمح بالاتصال بالإنترنت\n• متصفح إنترنت"},
+{id:"l2",cat:"اذكر ثلاثة من",front:"اذكر ثلاثة مصطلحات ترتبط بالحوسبة السحابية وتطورها التقني.",back:"• الحوسبة باستخدام الحاسبات الكبيرة (Mainframe)\n• الحوسبة الشبكية (Grid Computing)\n• الحوسبة الافتراضية (Virtualization)"},
+{id:"l3",cat:"اذكر ثلاثة من",front:"اذكر ثلاث مزايا لاستخدام الحوسبة السحابية في مجال التعليم والعمل.",back:"• مجانية وتوافر البرمجيات\n• إثراء خبرة التعلم خارج جدران المؤسسات\n• العمل المشترك والتعديل التفاعلي للملفات"},
+{id:"l4",cat:"اذكر ثلاثة من",front:"اذكر ثلاثة حلول مقترحة لمعالجة معوقات ومشاكل الحوسبة السحابية.",back:"• استخدام تقنيات HTML5 وجافا سكربت للعمل بدون إنترنت\n• اللجوء إلى الشركات الكبيرة ذات الموثوقية العالية والسمعة الجيدة\n• تشفير البيانات وإغلاقها بأرقام سرية"},
+{id:"l5",cat:"اذكر ثلاثة من",front:"اذكر ثلاث مناطق جغرافية توفر فيها شركة AWS مراكز بيانات (Data Centers).",back:"• أيرلندا\n• البحرين\n• الإمارات"},
+{id:"l6",cat:"اذكر ثلاثة من",front:"اذكر الفروق الثلاثة الرئيسية بين التشفير في الخدمات السحابية المجانية والمدفوعة.",back:"• مستوى التشفير: أساسي في المجانية مقابل تشفير كامل متقدم (End-to-End) في المدفوعة\n• مفاتيح التشفير: تمتلكها الشركة المزودة في المجانية بينما يتحكم بها المستخدم في المدفوعة\n• مستوى الخصوصية: أقل نسبياً في المجانية وأعلى بكثير في المدفوعة مع حماية الروابط بكلمات مرور"},
+{id:"l7",cat:"اذكر ثلاثة من",front:"اذكر ثلاثة أنواع من الحوسبة السحابية حسب طريقة النشر.",back:"• الحوسبة السحابية الخاصة (Private Cloud)\n• الحوسبة السحابية العامة (Public Cloud)\n• الحوسبة السحابية الهجينة (Hybrid Cloud)"},
+{id:"l8",cat:"اذكر ثلاثة من",front:"اذكر أمثلة لثلاثة نماذج رئيسية لخدمات الحوسبة السحابية حسب نموذج الخدمة.",back:"• البرمجيات كخدمة (SaaS)\n• المنصات كخدمة (PaaS)\n• البنية التحتية كخدمة (IaaS)"},
+{id:"l9",cat:"اذكر ثلاثة من",front:"اذكر ثلاثة أمثلة على تطبيقات تندرج تحت نموذج البرمجيات كخدمة (SaaS).",back:"• Gmail\n• Google Docs\n• Microsoft Office 365"},
+{id:"l10",cat:"اذكر ثلاثة من",front:"اذكر ثلاث منصات تندرج تحت نموذج المنصات كخدمة (PaaS).",back:"• Google App Engine\n• Heroku\n• Microsoft Azure App Service"},
+{id:"l11",cat:"اذكر ثلاثة من",front:"اذكر ثلاث خدمات تندرج تحت نموذج البنية التحتية كخدمة (IaaS).",back:"• Amazon EC2\n• Microsoft Azure Virtual Machines\n• Google Compute Engine"},
+{id:"l12",cat:"اذكر ثلاثة من",front:"اذكر ثلاثة أطراف من الأطراف الأربعة المكونة لنظام الحوسبة السحابية.",back:"• مالك البيانات\n• مستخدم السحابة\n• المدقق (طرف ثالث)"},
+{id:"l13",cat:"اذكر ثلاثة من",front:"اذكر ثلاثة أمثلة لخدمات التخزين السحابي الشهيرة.",back:"• Google Drive\n• Dropbox\n• Box"},
+{id:"l14",cat:"اذكر ثلاثة من",front:"اذكر ثلاثة أمثلة لخدمات الصوتيات السحابية.",back:"• Soundcloud\n• iTunes / iCloud\n• Amazon Cloud Player"},
+{id:"l15",cat:"اذكر ثلاثة من",front:"اذكر ثلاثة من أبرز مزودي الخدمات السحابية (الشركات العالمية) في السوق.",back:"• Amazon Web Services (AWS)\n• Google Cloud\n• Microsoft"},
+{id:"l16",cat:"اذكر ثلاثة من",front:"اذكر ثلاثة مبررات لاستخدام الحوسبة السحابية في مؤسسات التعليم والتعلم.",back:"• قلة التكلفة المالية والتقنية للمؤسسات\n• تخفيض التكاليف والكوادر التقنية النادرة المتخصصة\n• مواجهة النمو الهائل والتضخم في البيانات"},
+{id:"l17",cat:"اذكر ثلاثة من",front:"اذكر ثلاث مهام للإدارة المدرسية عند تطبيق الحوسبة السحابية.",back:"• فحص سجلات الدخول والتحقق من مواعيد تسليم الواجبات\n• إدارة ملفات المعلمين وتوزيع الفصول\n• عمل وإدارة الجدول المدرسي"},
+{id:"l18",cat:"اذكر ثلاثة من",front:"اذكر ثلاثة أدوار للمعلم عند استخدام الحوسبة السحابية في التدريس.",back:"• رفع المادة التعليمية ليتشاركها الطلاب\n• إعداد الحصة ورفع العروض والتسجيلات من المنزل\n• تقديم عروض تفاعلية أثناء شرح الدرس"},
+{id:"l19",cat:"اذكر ثلاثة من",front:"اذكر ثلاث فوائد يعود بها استخدام السحابة على الطالب.",back:"• تقليل تكاليف الطباعة والنسخ والورقيات\n• إرسال الواجبات والمهام التعليمية عبر الإنترنت\n• الوصول للمواد ودروس المراجعة في أي وقت"},
+{id:"l20",cat:"اذكر ثلاثة من",front:"اذكر ثلاث ميزات لتطبيقات جوجل التعليمية.",back:"• تقديم خدمات مجانية مع حفظ تلقائي للمستندات\n• توفير سعة تخزينية كبيرة وتقليل الحاجة للطباعة\n• تتبع تطور التلاميذ وسجل التعديلات على الملفات"},
+{id:"l21",cat:"اذكر ثلاثة من",front:"اذكر ثلاث صيغ لملفات الفيديو التي يمكن تخزينها على Google Drive.",back:"• MP4 / MPEG4\n• MOV\n• WMV"},
+{id:"l22",cat:"اذكر ثلاثة من",front:"اذكر ثلاث صيغ لملفات التجميع والأرشيف التي يدعمها Google Drive.",back:"• ZIP\n• RAR\n• tar"},
+{id:"l23",cat:"اذكر ثلاثة من",front:"اذكر ثلاثة استخدامات تعليمية لتطبيق «مستندات جوجل» (Google Docs).",back:"• إنشاء وتنسيق النصوص والواجبات كتابياً\n• دعوة الآخرين للمشاركة في التعديل وإضافة التعليقات\n• تقديم تعزيز فوري ورجع أثر للطالب أثناء الحل"},
+{id:"l24",cat:"اذكر ثلاثة من",front:"اذكر الاستخدامات التعليمية الثلاثة لتطبيق «جداول جوجل» (Google Sheets).",back:"• إنشاء كتيبات الدرجات والنتائج\n• تسجيل الحضور والغياب للطلاب\n• تنظيم بيانات الطلاب وأولياء الأمور"},
+{id:"l25",cat:"اذكر ثلاثة من",front:"اذكر المحاور الثلاثة الأساسية لتقييم الطالب باستخدام الخدمات السحابية.",back:"• الاختبارات الإلكترونية (Online Assessments)\n• تتبع الأداء (Performance Tracking)\n• تحليل بيانات الطالب (Learning Analytics)"},
+{id:"l26",cat:"اذكر ثلاثة من",front:"اذكر ثلاثة أنواع من حسابات خدمة Dropbox التخزينية.",back:"• الحساب المجاني (Basic)\n• حساب الأعمال الفردية (Professional)\n• حساب الشركات والفرق (Business)"},
+{id:"l27",cat:"اذكر ثلاثة من",front:"اذكر ثلاث مزايا لمنصة Kahoot التعليمية التفاعلية.",back:"• تحفيز المشاركة الصفية والجمع بين اللعب والتعلم\n• تقديم تقييم وتصحيح فوري ومستمر\n• تقديم تحليل فوري لأداء المشاركين"},
+{id:"l28",cat:"اذكر ثلاثة من",front:"اذكر ثلاثة من القيود أو العيوب عند استخدام نماذج جوجل (Google Forms).",back:"• خيارات التصميم المحدودة\n• يتطلب الاتصال بالإنترنت ولا يعمل بدون اتصال\n• أدوات التحليل المتقدمة فيه محدودة وتقتصر على الأساسي"},
+{id:"l29",cat:"اذكر ثلاثة من",front:"اذكر ثلاث خدمات أساسية تقدمها منصة أمازون السحابية (AWS).",back:"• Amazon EC2 (الحوسبة الافتراضية)\n• Amazon S3 (التخزين الذكي للملفات)\n• Amazon RDS (قواعد البيانات المدارة)"},
+{id:"l30",cat:"اذكر ثلاثة من",front:"اذكر ثلاث ميزات لتطبيق الاختبارات السحابي Socrative.",back:"• نتائج وتصحيح فوري للاختبارات\n• ميزة سباق الفضاء (Space Race) لتحويل الاختبار لمنافسة جماعية\n• ميزة Exit Ticket لمعرفة فهم الطالب في نهاية الحصة"}
+];
+
+/* ======================= STATE ======================= */
+let currentScreen = "home";
+let screenStack = [];
+let attemptsCache = [];
+
+let examConfig = { count:20, types:["tf","mcq"], order:"file" };
+let examQuestions = [];
+let examIndex = 0;
+let examAnswers = []; // {question, userAnswer, correct}
+
+let fcFilter = "all";
+
+const screenEl = document.getElementById("screen");
+const backBtn = document.getElementById("backBtn");
+
+/* ======================= STORAGE HELPERS ======================= */
+async function loadAttempts(){
+  try{
+    const res = await window.storage.get('attempts');
+    if(res && res.value){
+      attemptsCache = JSON.parse(res.value);
+    } else {
+      attemptsCache = [];
+    }
+  }catch(e){
+    attemptsCache = [];
+  }
+  return attemptsCache;
+}
+
+async function saveAttempt(attempt){
+  try{
+    const res = await window.storage.get('attempts');
+    let arr = [];
+    if(res && res.value) arr = JSON.parse(res.value);
+    arr.unshift(attempt);
+    await window.storage.set('attempts', JSON.stringify(arr));
+    attemptsCache = arr;
+  }catch(e){
+    console.error('تعذر حفظ المحاولة', e);
+  }
+}
+
+async function clearAttempts(){
+  try{
+    await window.storage.set('attempts', JSON.stringify([]));
+    attemptsCache = [];
+  }catch(e){ console.error(e); }
+}
+
+/* ======================= UTIL ======================= */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function fmtDate(iso){
+  const d = new Date(iso);
+  const days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  return `${days[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()} - ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+}
+function scoreClass(pct){
+  if(pct>=70) return 'green';
+  if(pct>=50) return 'gold';
+  return 'red';
+}
+
+function navigate(screen, opts){
+  screenStack.push(currentScreen);
+  currentScreen = screen;
+  render(opts);
+}
+function goBack(){
+  currentScreen = screenStack.pop() || "home";
+  render();
+}
+backBtn.addEventListener('click', goBack);
+
+/* ======================= RENDER ROUTER ======================= */
+async function render(){
+  backBtn.style.display = screenStack.length ? 'inline-block' : 'none';
+  if(currentScreen==="home") return renderHome();
+  if(currentScreen==="setup") return renderSetup();
+  if(currentScreen==="solve") return renderSolve();
+  if(currentScreen==="result") return renderResult();
+  if(currentScreen==="flashcards") return renderFlashcards();
+  if(currentScreen==="history") return renderHistory();
+}
+
+/* ======================= HOME ======================= */
+async function renderHome(){
+  screenEl.innerHTML = `<div class="loading">جارِ التحميل...</div>`;
+  await loadAttempts();
+  screenEl.innerHTML = `
+    <div class="hero">
+      <h1>مرحباً بك 👋</h1>
+      <p>تدرّب على بنك أسئلة الخدمات السحابية بكل أنواعه: صواب وخطأ، اختيار من متعدد، وبطاقات مراجعة للمصطلحات.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="big-num">${tfQuestions.length}</div><div class="lbl">صواب / خطأ</div></div>
+      <div class="stat-box"><div class="big-num">${mcqQuestions.length}</div><div class="lbl">اختيار من متعدد</div></div>
+      <div class="stat-box"><div class="big-num">${flashcards.length}</div><div class="lbl">بطاقة مراجعة</div></div>
+    </div>
+    <div class="menu-list">
+      <div class="menu-item" id="goSetup">
+        <div class="mi-left"><div class="icon">📝</div><div><div class="mi-title">تجهيز امتحان</div><div class="mi-sub">اختر عدد الأسئلة ونوعها وابدأ الحل</div></div></div>
+        <div class="chev">‹</div>
+      </div>
+      <div class="menu-item" id="goFlash">
+        <div class="mi-left"><div class="icon">🗂️</div><div><div class="mi-title">بطاقات المراجعة</div><div class="mi-sub">${flashcards.length} بطاقة للمصطلحات والأسئلة المفتوحة</div></div></div>
+        <div class="chev">‹</div>
+      </div>
+      <div class="menu-item" id="goHistory">
+        <div class="mi-left"><div class="icon">📊</div><div><div class="mi-title">سجل المحاولات</div><div class="mi-sub">${attemptsCache.length} محاولة محفوظة</div></div></div>
+        <div class="chev">‹</div>
+      </div>
+    </div>
+  `;
+  document.getElementById('goSetup').onclick=()=>navigate('setup');
+  document.getElementById('goFlash').onclick=()=>navigate('flashcards');
+  document.getElementById('goHistory').onclick=()=>navigate('history');
+}
+
+/* ======================= SETUP ======================= */
+function renderSetup(){
+  screenEl.innerHTML = `
+    <div class="sect-title">تجهيز امتحان جديد</div>
+    <div class="card">
+      <div class="field-group">
+        <div class="field-label">عدد الأسئلة</div>
+        <div class="pill-options" id="countOpts">
+          ${[10,20,50,'all'].map(v=>`<button class="pill ${examConfig.count===v?'active':''}" data-v="${v}">${v==='all'?'الكل':v}</button>`).join('')}
+        </div>
+      </div>
+      <div class="field-group">
+        <div class="field-label">نوع الأسئلة</div>
+        <div class="pill-options" id="typeOpts">
+          <button class="pill ${sameSet(examConfig.types,['tf'])?'active':''}" data-v="tf">صواب وخطأ</button>
+          <button class="pill ${sameSet(examConfig.types,['mcq'])?'active':''}" data-v="mcq">اختيار من متعدد</button>
+          <button class="pill ${sameSet(examConfig.types,['tf','mcq'])?'active':''}" data-v="both">كلاهما</button>
+        </div>
+      </div>
+      <div class="field-group">
+        <div class="field-label">ترتيب الأسئلة</div>
+        <div class="pill-options" id="orderOpts">
+          <button class="pill gold-active ${examConfig.order==='file'?'gold-active':''} ${examConfig.order==='file'?'active':''}" data-v="file">بنفس ترتيب الملف</button>
+          <button class="pill ${examConfig.order==='random'?'active':''}" data-v="random">عشوائي في كل مرة</button>
+        </div>
+      </div>
+    </div>
+    <button class="primary-btn" id="startExamBtn">ابدأ الامتحان</button>
+  `;
+  document.querySelectorAll('#countOpts .pill').forEach(b=>b.onclick=()=>{
+    const v = b.dataset.v==='all'?'all':parseInt(b.dataset.v);
+    examConfig.count=v;
+    renderSetup();
+  });
+  document.querySelectorAll('#typeOpts .pill').forEach(b=>b.onclick=()=>{
+    if(b.dataset.v==='tf') examConfig.types=['tf'];
+    else if(b.dataset.v==='mcq') examConfig.types=['mcq'];
+    else examConfig.types=['tf','mcq'];
+    renderSetup();
+  });
+  document.querySelectorAll('#orderOpts .pill').forEach(b=>b.onclick=()=>{
+    examConfig.order=b.dataset.v;
+    renderSetup();
+  });
+  document.getElementById('startExamBtn').onclick=startExam;
+}
+function sameSet(a,b){
+  return a.length===b.length && a.every(x=>b.includes(x));
+}
+
+function startExam(){
+  let pool = [];
+  if(examConfig.types.includes('tf')){
+    pool = pool.concat(tfQuestions.map(q=>({kind:'tf', data:q})));
+  }
+  if(examConfig.types.includes('mcq')){
+    pool = pool.concat(mcqQuestions.map(q=>({kind:'mcq', data:q})));
+  }
+  if(examConfig.order==='random'){
+    pool = shuffle(pool);
+  }
+  let n = examConfig.count==='all' ? pool.length : Math.min(examConfig.count, pool.length);
+  examQuestions = pool.slice(0, n).map(item=>{
+    if(item.kind==='mcq' && examConfig.order==='random'){
+      const order = shuffle(item.data.choices.map((c,i)=>i));
+      return {kind:'mcq', data:item.data, choiceOrder:order};
+    }
+    return {kind:item.kind, data:item.data, choiceOrder: item.kind==='mcq' ? item.data.choices.map((c,i)=>i) : null};
+  });
+  examIndex = 0;
+  examAnswers = new Array(examQuestions.length).fill(null);
+  navigate('solve');
+}
+
+/* ======================= SOLVE ======================= */
+function renderSolve(){
+  const total = examQuestions.length;
+  const item = examQuestions[examIndex];
+  const pct = Math.round(((examIndex)/total)*100);
+  const answered = examAnswers[examIndex];
+
+  let bodyHtml = '';
+  if(item.kind==='tf'){
+    bodyHtml = renderTFBody(item, answered);
+  } else {
+    bodyHtml = renderMCQBody(item, answered);
+  }
+
+  screenEl.innerHTML = `
+    <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+    <div class="progress-txt">سؤال ${examIndex+1} من ${total}</div>
+    <div class="card">
+      <div class="q-type-badge">${item.kind==='tf'?'صواب / خطأ':'اختيار من متعدد'}</div>
+      ${bodyHtml}
+    </div>
+    <div class="nav-row">
+      <button class="secondary-btn" id="prevBtn" ${examIndex===0?'disabled':''}>السابق</button>
+      <button class="primary-btn" id="nextBtn" ${answered?'':'disabled'}>${examIndex===total-1?'إنهاء الامتحان':'التالي'}</button>
+    </div>
+  `;
+  document.getElementById('prevBtn').onclick=()=>{ if(examIndex>0){examIndex--; renderSolve();} };
+  document.getElementById('nextBtn').onclick=()=>{
+    if(examIndex<total-1){ examIndex++; renderSolve(); }
+    else { finishExam(); }
+  };
+
+  if(item.kind==='tf'){
+    document.querySelectorAll('.tf-btn').forEach(b=>{
+      b.onclick=()=>{
+        if(examAnswers[examIndex]) return;
+        const userVal = b.dataset.v==='true';
+        examAnswers[examIndex] = { userAnswer:userVal, correct: userVal===item.data.answer };
+        renderSolve();
+      };
+    });
+  } else {
+    document.querySelectorAll('.choice').forEach(b=>{
+      b.onclick=()=>{
+        if(examAnswers[examIndex]) return;
+        const idx = parseInt(b.dataset.idx);
+        examAnswers[examIndex] = { userAnswer:idx, correct: idx===item.data.correct };
+        renderSolve();
+      };
+    });
+  }
+}
+
+function renderTFBody(item, answered){
+  const q = item.data;
+  let cls = (val)=>{
+    if(!answered) return '';
+    if(val===q.answer) return 'correct';
+    if(val===answered.userAnswer && val!==q.answer) return 'wrong';
+    return '';
+  };
+  let explain = '';
+  if(answered){
+    if(q.answer===false && q.correction){
+      explain = `<div class="explain-box">✏️ التصحيح: ${q.correction}</div>`;
+    } else if(answered.correct){
+      explain = `<div class="explain-box">✅ إجابة صحيحة.</div>`;
+    }
+  }
+  return `
+    <div class="q-text">${q.statement}</div>
+    <div class="tf-row">
+      <button class="tf-btn ${cls(true)} ${answered?'disabled':''}" data-v="true">✔ صح</button>
+      <button class="tf-btn ${cls(false)} ${answered?'disabled':''}" data-v="false">✘ خطأ</button>
+    </div>
+    ${explain}
+  `;
+}
+
+function renderMCQBody(item, answered){
+  const q = item.data;
+  const order = item.choiceOrder;
+  let choicesHtml = order.map(origIdx=>{
+    const text = q.choices[origIdx];
+    let cls='';
+    if(answered){
+      if(origIdx===q.correct) cls='correct disabled';
+      else if(origIdx===answered.userAnswer) cls='wrong disabled';
+      else cls='disabled';
+    }
+    return `<button class="choice ${cls}" data-idx="${origIdx}">${text}</button>`;
+  }).join('');
+  let explain='';
+  if(answered && !answered.correct){
+    explain = `<div class="explain-box">✏️ الإجابة الصحيحة: ${q.choices[q.correct]}</div>`;
+  }
+  return `
+    <div class="q-text">${q.q}</div>
+    ${choicesHtml}
+    ${explain}
+  `;
+}
+
+/* ======================= FINISH / RESULT ======================= */
+async function finishExam(){
+  const total = examQuestions.length;
+  const correctCount = examAnswers.filter(a=>a && a.correct).length;
+  const pct = Math.round((correctCount/total)*100);
+
+  let typesLabel = sameSet(examConfig.types,['tf'])?'صواب وخطأ': sameSet(examConfig.types,['mcq'])?'اختيار من متعدد':'كلاهما';
+  const attempt = {
+    date: new Date().toISOString(),
+    total,
+    correct: correctCount,
+    pct,
+    types: typesLabel,
+    order: examConfig.order==='file'?'ترتيب الملف':'عشوائي'
+  };
+  await saveAttempt(attempt);
+  navigate('result');
+}
+
+function renderResult(){
+  const total = examQuestions.length;
+  const correctCount = examAnswers.filter(a=>a && a.correct).length;
+  const pct = Math.round((correctCount/total)*100);
+  const cls = scoreClass(pct);
+  const msg = pct>=70 ? 'ممتاز! أداء رائع 🎉' : pct>=50 ? 'جيد، استمر في المذاكرة 💪' : 'يحتاج مزيداً من المراجعة 📚';
+
+  let reviewHtml = examQuestions.map((item,i)=>{
+    const ans = examAnswers[i];
+    const isOk = ans && ans.correct;
+    if(item.kind==='tf'){
+      const q = item.data;
+      const userTxt = ans.userAnswer ? 'صح' : 'خطأ';
+      const correctTxt = q.answer ? 'صح' : 'خطأ';
+      return `<div class="review-item ${isOk?'ok':'bad'}">
+        <div class="review-q">${i+1}. ${q.statement}</div>
+        <div class="review-line ${isOk?'ans-ok':'ans-bad'}"><span class="lbl-mini">إجابتك:</span> ${userTxt}</div>
+        ${!isOk?`<div class="review-line ans-ok"><span class="lbl-mini">الصحيحة:</span> ${correctTxt}${q.correction?' — '+q.correction:''}</div>`:''}
+      </div>`;
+    } else {
+      const q = item.data;
+      const userTxt = q.choices[ans.userAnswer];
+      const correctTxt = q.choices[q.correct];
+      return `<div class="review-item ${isOk?'ok':'bad'}">
+        <div class="review-q">${i+1}. ${q.q}</div>
+        <div class="review-line ${isOk?'ans-ok':'ans-bad'}"><span class="lbl-mini">إجابتك:</span> ${userTxt}</div>
+        ${!isOk?`<div class="review-line ans-ok"><span class="lbl-mini">الصحيحة:</span> ${correctTxt}</div>`:''}
+      </div>`;
+    }
+  }).join('');
+
+  screenEl.innerHTML = `
+    <div class="sect-title">نتيجة الامتحان</div>
+    <div class="score-circle ${cls}">
+      <div class="pct">${pct}%</div>
+      <div class="frac">${correctCount} / ${total}</div>
+    </div>
+    <div class="result-msg">${msg}</div>
+    <button class="primary-btn" id="retryBtn" style="margin-bottom:10px;">امتحان جديد بإعدادات مختلفة</button>
+    <button class="secondary-btn" id="homeBtn" style="margin-bottom:22px;">العودة للرئيسية</button>
+    <div class="sect-title">مراجعة الأسئلة</div>
+    ${reviewHtml}
+  `;
+  document.getElementById('retryBtn').onclick=()=>{
+    screenStack=[];
+    currentScreen='setup';
+    render();
+  };
+  document.getElementById('homeBtn').onclick=()=>{
+    screenStack=[];
+    currentScreen='home';
+    render();
+  };
+}
+
+/* ======================= FLASHCARDS ======================= */
+function renderFlashcards(){
+  const cats = ['all','أكمل العبارة','اذكر المصطلح','اذكر ثلاثة من'];
+  const catLabels = {all:'الكل','أكمل العبارة':'أكمل العبارة','اذكر المصطلح':'المصطلح العلمي','اذكر ثلاثة من':'اذكر ثلاثة من'};
+  const filtered = fcFilter==='all' ? flashcards : flashcards.filter(f=>f.cat===fcFilter);
+
+  screenEl.innerHTML = `
+    <div class="sect-title">بطاقات المراجعة</div>
+    <div class="fc-tabs">
+      ${cats.map(c=>`<button class="pill ${fcFilter===c?'active':''}" data-c="${c}">${catLabels[c]}</button>`).join('')}
+    </div>
+    <div id="fcList"></div>
+  `;
+  document.querySelectorAll('.fc-tabs .pill').forEach(b=>{
+    b.onclick=()=>{ fcFilter=b.dataset.c; renderFlashcards(); };
+  });
+  const list = document.getElementById('fcList');
+  list.innerHTML = filtered.map(f=>`
+    <div class="flip-card" data-id="${f.id}">
+      <div class="fc-front">${f.front}</div>
+      <div class="fc-hint">اضغط لإظهار الإجابة ▾</div>
+      <div class="fc-back">${f.back}</div>
+    </div>
+  `).join('');
+  list.querySelectorAll('.flip-card').forEach(c=>{
+    c.onclick=()=>c.classList.toggle('open');
+  });
+}
+
+/* ======================= HISTORY ======================= */
+async function renderHistory(){
+  screenEl.innerHTML = `<div class="loading">جارِ التحميل...</div>`;
+  await loadAttempts();
+  if(attemptsCache.length===0){
+    screenEl.innerHTML = `
+      <div class="sect-title">سجل المحاولات</div>
+      <div class="empty-state"><div class="em-icon">🗒️</div>لا توجد محاولات محفوظة بعد.<br>ابدأ امتحاناً جديداً لتظهر نتائجه هنا.</div>
+      <button class="primary-btn" id="goSetup2">ابدأ امتحاناً الآن</button>
+    `;
+    document.getElementById('goSetup2').onclick=()=>navigate('setup');
+    return;
+  }
+  screenEl.innerHTML = `
+    <div class="sect-title">سجل المحاولات (${attemptsCache.length})</div>
+    <div id="histList"></div>
+    <button class="secondary-btn" id="clearHistBtn">مسح السجل</button>
+  `;
+  const list = document.getElementById('histList');
+  list.innerHTML = attemptsCache.map(a=>`
+    <div class="hist-item">
+      <div class="hist-info">
+        <div class="hd">${a.total} سؤال — ${a.types}</div>
+        <div class="hs">${fmtDate(a.date)} · ${a.order}</div>
+      </div>
+      <div class="hist-pct ${scoreClass(a.pct)}">${a.pct}%</div>
+    </div>
+  `).join('');
+  document.getElementById('clearHistBtn').onclick=async ()=>{
+    if(confirm('هل تريد مسح كل سجل المحاولات؟ لا يمكن التراجع عن هذا الإجراء.')){
+      await clearAttempts();
+      renderHistory();
+    }
+  };
+}
+
+/* ======================= INIT ======================= */
+render();
+</script>
+</body>
+</html>
